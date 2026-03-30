@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Module10Assignment.Views.ContactsListPage"
+             xmlns:vm="clr-namespace:Module10Assignment.Models.ViewModels"
+             xmlns:models="clr-namespace:Module10Assignment.Models"
+             x:DataType="vm:ContactsListViewModel"
+             Title="Contacts">
+  <ContentPage.Content>
+    <VerticalStackLayout Padding="5" Spacing="10">
+      <Label Text="Contacts" HorizontalOptions="Center" Padding="8"/>
+      <CollectionView x:Name="Cv"
+                      ItemsSource="{Binding Contacts}"
+                      SelectionMode="Single"
+                      SelectionChanged="Cv_SelectionChanged">
+        <CollectionView.ItemTemplate>
+          <DataTemplate x:DataType="models:Contact">
+            <Border Margin="6" Padding="10">
+              <VerticalStackLayout>
+                <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="16"/>
+                <Label Text="{Binding Email}" FontSize="13"/>
+              </VerticalStackLayout>
+            </Border>
+          </DataTemplate>
+        </CollectionView.ItemTemplate>
+      </CollectionView>
+
+      <Button Text="Back"
+              Clicked="BackButton_Clicked"/>
+        
+    </VerticalStackLayout>
+  </ContentPage.Content>
+</ContentPage>

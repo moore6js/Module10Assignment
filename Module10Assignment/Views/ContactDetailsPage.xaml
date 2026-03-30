@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Module10Assignment.Views.ContactDetailsPage"
+             xmlns:vm="clr-namespace:Module10Assignment.Models.ViewModels"
+             x:DataType="vm:ContactDetailsViewModel"
+             Title="Contact Details">
+    <VerticalStackLayout Spacing="8" Padding="8">
+        <TableView Intent="Data">
+            <TableRoot>
+                <TableSection Title="Basic Information">
+                    <TextCell Text="Contact Name" Detail="{Binding Contact.Name}"/>
+                    <TextCell Text="Contact Email" Detail="{Binding Contact.Email}"/>
+                    <TextCell Text="Contact Phone Number" Detail="{Binding Contact.PhoneNumber}"/>
+                    <TextCell Text="Contact Description" Detail="{Binding Contact.Description}"/>
+                </TableSection>
+            </TableRoot>
+        </TableView>
+        <Button Text="Back" Clicked="BackButton_Clicked"/>
+    </VerticalStackLayout>
+</ContentPage>
